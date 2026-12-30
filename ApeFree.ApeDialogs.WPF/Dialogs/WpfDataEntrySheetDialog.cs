@@ -270,13 +270,13 @@ namespace ApeFree.ApeDialogs.WPF.Dialogs
                         return true;
                     }
 
-                    ShowError(DialogLocalization.RequiredFieldEmpty);
+                    ShowError("This field cannot be empty.");
                     return false;
                 }
 
                 if (text.Length % 2 != 0)
                 {
-                    ShowError(DialogLocalization.HexLengthMustBeEven);
+                    ShowError("Hex string length must be an even number.");
                     return false;
                 }
 
@@ -289,7 +289,7 @@ namespace ApeFree.ApeDialogs.WPF.Dialogs
                 }
                 catch (FormatException)
                 {
-                    ShowError(DialogLocalization.HexContainsInvalidChars);
+                    ShowError("Contains invalid hexadecimal characters.");
                     return false;
                 }
             }
@@ -523,7 +523,7 @@ namespace ApeFree.ApeDialogs.WPF.Dialogs
                     return true;
                 }
 
-                ShowError(DialogLocalization.DateFormatExpected(_field.DateTimeFormat));
+                ShowError($"Date format must be {_field.DateTimeFormat}.");
                 return false;
             }
         }
