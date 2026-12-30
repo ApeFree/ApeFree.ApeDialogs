@@ -104,7 +104,7 @@ namespace ApeFree.ApeDialogs.Settings
         {
             if (Value is not null && Value.Length > MaximumLength)
             {
-                return ValidationResult.Failed(DialogLocalization.TextLengthExceeded(MaximumLength));
+                return ValidationResult.Failed($"Text length cannot exceed {MaximumLength} characters.");
             }
 
             return base.Validate();
@@ -134,7 +134,7 @@ namespace ApeFree.ApeDialogs.Settings
         {
             if (Value is not null && Value.Length > MaximumLength)
             {
-                return ValidationResult.Failed(DialogLocalization.PasswordLengthExceeded(MaximumLength));
+                return ValidationResult.Failed($"Password length cannot exceed {MaximumLength} characters.");
             }
 
             return base.Validate();
@@ -174,19 +174,19 @@ namespace ApeFree.ApeDialogs.Settings
         {
             if (!AllowEmpty && (Value is null || Value.Length == 0))
             {
-                return ValidationResult.Failed(DialogLocalization.ByteDataEmpty);
+                return ValidationResult.Failed("Byte data cannot be empty.");
             }
 
             if (Value is not null)
             {
                 if (Value.Length < MinimumLength)
                 {
-                    return ValidationResult.Failed(DialogLocalization.ByteLengthLessThan(MinimumLength));
+                    return ValidationResult.Failed($"Byte length cannot be less than {MinimumLength}.");
                 }
 
                 if (Value.Length > MaximumLength)
                 {
-                    return ValidationResult.Failed(DialogLocalization.ByteLengthExceeded(MaximumLength));
+                    return ValidationResult.Failed($"Byte length cannot exceed {MaximumLength}.");
                 }
             }
 
@@ -245,7 +245,7 @@ namespace ApeFree.ApeDialogs.Settings
         {
             if (Value < Minimum || Value > Maximum)
             {
-                return ValidationResult.Failed(DialogLocalization.ValueOutOfRange(Minimum, Maximum));
+                return ValidationResult.Failed($"Value must be between {Minimum} and {Maximum}.");
             }
 
             return base.Validate();
