@@ -939,7 +939,6 @@ ApeFree.ApeDialogs/                         核心标准库
   Core/                                     IDialog、IDialogController、BaseDialog、
                                             DialogResult、ValidationResult、DialogEventArgs
   Extensions/                               DialogProviderExtensions（配置委托快捷扩展）
-  Localization/                             DialogLocalization（中英文内置本地化文本）
   Settings/                                 DialogSettings 家族、DialogOption、
                                             DataEntrySheet、SheetField 家族
   Theme/                                    ApeColor、ApeSize、DialogFont、
