@@ -248,7 +248,7 @@ namespace ApeFree.ApeDialogs.Tests
             field.Value = 102;
             var outOfRangeResult = field.Validate();
             Assert.False(outOfRangeResult.IsSuccess);
-            Assert.Equal(DialogLocalization.ValueOutOfRange(0, 100), outOfRangeResult.ErrorMessage);
+            Assert.Equal("Value must be between 0 and 100.", outOfRangeResult.ErrorMessage);
         }
     }
 }
