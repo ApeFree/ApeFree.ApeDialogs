@@ -9,7 +9,7 @@ namespace ApeFree.ApeDialogs
 {
     /// <summary>
     /// Dialog 提供器抽象基类。
-    /// 实现方只需实现 10 个 <c>CreateXxxDialog</c> 抽象方法；
+    /// 实现方只需实现 19 个 <c>CreateXxxDialog</c> 抽象方法；
     /// <c>ShowXxxDialogAsync</c> 系列由基类通过 Create + ShowAsync 组合提供默认实现。
     /// </summary>
     /// <typeparam name="TContext">上下文类型</typeparam>

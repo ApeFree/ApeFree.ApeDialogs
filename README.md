@@ -167,13 +167,13 @@ ApeDialogs 共定义 **19 种标准 Dialog**，每种包含：配置类（`XxxDi
 
 ### 1. 消息对话框（MessageDialog）
 
-仅一个确认按钮，结果恒为 `true`（除非被取消）。
+仅一个确认按钮，结果恒为 `true`（除非被取消）。支持通过 `Lines` 传入多行文本或任意业务对象集合（推荐），并通过 `LineDisplayConverter` 与 `LinePresenter`（复用 `IDialogItemPresenter`）自定义行渲染；旧属性 `Content` 已标记 `[Obsolete]` 并直接读写 `Lines[0]`。
 
 ```csharp
 var result = await provider.ShowMessageDialogAsync(new MessageDialogSettings
 {
     Title = "提示",
-    Content = "操作完成",
+    Lines = new object[] { "第一步：检查网络", "第二步：重新连接" },
     ConfirmOption = new DialogOption("知道了", DialogOptionTag.Positive), // 自定义按钮文本
 });
 
@@ -948,6 +948,9 @@ ApeFree.ApeDialogs/                         核心标准库
 ApeFree.ApeDialogs.DependencyInjection/     DI 注册扩展（可选包）
 ApeFree.ApeDialogs.WPF/                     Win11 Fluent 风格 WPF 实现库
 ApeFree.ApeDialogs.WPF.WinForms/            WinForms 宿主桥接与扩展库
+docs/
+  DESIGN_MOTIVATION.md                      架构设计与开发初衷说明
+  api-changes/                              公开 API 变更记录（按 YYYY-MM-DD-<topic>.md 命名，供下游实现库对齐）
 samples/                                    WPF 与 WinForms 演示工程
 tests/
   ApeFree.ApeDialogs.Tests/                 核心与 DI xunit 单元测试
