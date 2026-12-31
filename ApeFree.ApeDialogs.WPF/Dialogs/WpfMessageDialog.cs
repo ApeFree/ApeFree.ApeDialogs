@@ -1,4 +1,5 @@
 using System;
+using System.Windows;
 using System.Windows.Controls;
 using ApeFree.ApeDialogs.Settings;
 using ApeFree.ApeDialogs.Theme;
@@ -19,9 +20,33 @@ namespace ApeFree.ApeDialogs.WPF.Dialogs
         {
             _settings = settings;
 
+            object content;
+            if (settings.Lines.Count > 1)
+            {
+                var panel = new StackPanel();
+                for (int i = 0; i < settings.Lines.Count; i++)
+                {
+                    var text = settings.LineDisplayConverter(settings.Lines[i]);
+                    var row = new TextBlock
+                    {
+                        Text = text,
+                        TextWrapping = TextWrapping.Wrap,
+                        FontSize = ContentTextBlock.FontSize,
+                        Margin = new Thickness(0, 0, 0, i < settings.Lines.Count - 1 ? 8 : 0),
+                    };
+                    row.SetResourceReference(TextBlock.ForegroundProperty, "ApeTextFillPrimary");
+                    panel.Children.Add(row);
+                }
+                content = panel;
+            }
+            else
+            {
+                content = ContentTextBlock;
+            }
+
             var scroll = new ScrollViewer
             {
-                Content = ContentTextBlock,
+                Content = content,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Focusable = false,
