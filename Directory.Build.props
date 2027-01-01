@@ -19,12 +19,12 @@
     <Version>1.3.0.0-alpha61231</Version>
     <Company>ApeFree</Company>
     <Authors>Guijie Lee</Authors>
-    <Copyright>Copyright © 2022-2026 ApeFree, All Rights Reserved.</Copyright>
+    <Copyright>Copyright © 2022-2027 ApeFree, All Rights Reserved.</Copyright>
     <RepositoryUrl>https://github.com/ApeFree/ApeFree.ApeDialogs</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/ApeFree/ApeFree.ApeDialogs</PackageProjectUrl>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     <PackageReleaseNotes>本次变更与历史 API 变更记录详见：https://github.com/ApeFree/ApeFree.ApeDialogs/tree/main/docs/api-changes</PackageReleaseNotes>
   </PropertyGroup>
 
